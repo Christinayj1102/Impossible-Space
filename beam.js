@@ -3,8 +3,8 @@
 const homeEye = vec3(0, 0, 10);
 const tilt = mult(rotateZ(20), mult(rotateY(24), rotateX(24)));
 
-// 한 빔을 x=0에서 나눈 뒤, 정답 카메라 E에서 각 꼭짓점 P로 향하는
-// 광선 위의 E + k(P-E)에 배치한다. 원근 투영에서는 k가 약분된다.
+// x=0 분할 후 정답 카메라 E에서 꼭짓점 P로 향하는 광선 위에 배치함
+// 배치식 E + k(P-E)와 원근 분할에서의 k 약분
 function makeBeam(xMin, xMax, k) {
   const corners = [];
   for (const x of [xMin, xMax]) {
@@ -17,7 +17,7 @@ function makeBeam(xMin, xMax, k) {
 }
 
 const beams = [makeBeam(-3.05, 0, 0.84), makeBeam(0, 3.05, 1.16)];
-// 각 끝의 네 꼭짓점은 같은 순서로 돈다. 같은 번호끼리 이으면 옆면이 된다.
+// 양 끝의 동일한 꼭짓점 순서와 대응 번호를 이용한 옆면 구성
 const faces = [
   [0, 1, 2, 3], [4, 5, 6, 7],
   [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]
@@ -44,7 +44,7 @@ function start() {
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(234 / 255, 240 / 255, 237 / 255, 1);
 
-  // 두 조각은 같은 인덱스를 사용하고 위치 버퍼만 바꾼다.
+  // 두 조각의 인덱스 공유 및 위치 버퍼 교체
   const buffers = beams.map(corners => {
     const buffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -59,7 +59,7 @@ function start() {
   let yaw = 0, pitch = 0;
   function render() {
     const aspect = canvas.width / canvas.height;
-    // 좁은 화면에서는 가로 시야도 확보한다.
+    // 좁은 화면에서의 가로 시야 확보
     const halfHeight = Math.max(2.8, 4.65 / aspect);
     const fov = 2 * Math.atan(halfHeight / homeEye[2]) * 180 / Math.PI;
     const projection = byId("ortho").checked
