@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impossible Space · 분리된 빔</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Impossible Space<span>.</span></h1>
+      <p>하나로 보이는 빔을 돌려 두 조각 사이의 거리를 확인하세요.</p>
+    </header>
+    <section class="viewer" aria-label="분리된 빔 시뮬레이터">
+      <div class="stage">
+        <canvas id="scene" tabindex="0" aria-label="3차원 빔. 드래그하거나 방향키로 회전하세요.">WebGL을 지원하는 브라우저가 필요합니다.</canvas>
+        <p id="error" role="alert" hidden></p>
+        <p class="hint">드래그 또는 방향키로 회전</p>
+        <p id="legend" hidden><i></i>앞쪽 조각 <i></i>뒤쪽 조각</p>
+      </div>
+      <div class="controls">
+        <fieldset>
+          <legend>투영 방식</legend>
+          <div class="switch">
+            <label><input type="radio" name="projection" id="perspective" checked><span>원근</span></label>
+            <label><input type="radio" name="projection" id="ortho"><span>직교</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>구조 분석</legend>
+          <div class="checks">
+            <label><input type="checkbox" id="wire">와이어프레임</label>
+            <label><input type="checkbox" id="parts">구성 요소</label>
+          </div>
+        </fieldset>
+        <button id="reset" type="button">정답 시점 복원</button>
+      </div>
+    </section>
+  </main>
+  <script id="vertex" type="x-shader/x-vertex">
+    attribute vec3 aPosition;
+    uniform mat4 uViewProjection;
+    void main() {
+      gl_Position = uViewProjection * vec4(aPosition, 1.0);
+    }
+  </script>
+  <script id="fragment" type="x-shader/x-fragment">
+    precision mediump float;
+    uniform vec3 uColor;
+    void main() {
+      gl_FragColor = vec4(uColor, 1.0);
+    }
+  </script>
+  <script src="Common/webgl-utils.js"></script>
+  <script src="Common/initShaders.js"></script>
+  <script src="Common/MV.js"></script>
+  <script src="beam.js"></script>
+</body>
+</html>

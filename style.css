@@ -1,0 +1,44 @@
+:root {
+  font: 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  color: #182d32;
+  background: #fafaf7;
+  accent-color: #176963;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(1080px, 92%); margin: clamp(24px, 6vh, 72px) auto; }
+header { margin-bottom: 24px; }
+h1 { margin: 0; font-size: clamp(34px, 5vw, 64px); letter-spacing: -.07em; line-height: 1.08; }
+h1 span { color: #168278; }
+header p { margin: 10px 0 0; color: #536367; }
+.viewer { border: 1px solid #cbd4d1; border-radius: 16px; overflow: hidden; background: white; }
+.stage { position: relative; background: #eaf0ed; }
+canvas { width: 100%; height: clamp(280px, 52vh, 560px); display: block; touch-action: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+canvas:focus-visible { outline-offset: -4px; }
+.hint, #legend { position: absolute; margin: 0; color: #455957; font-size: 12px; pointer-events: none; }
+.hint { bottom: 15px; left: 20px; }
+#legend { top: 16px; left: 20px; }
+#legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #15887d; }
+#legend i + i { background: #c56c32; margin-left: 12px; }
+#error { position: absolute; inset: 35% 12% auto; text-align: center; }
+.controls, .checks { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.controls { padding: 18px 24px; gap: 24px 40px; border-top: 1px solid #cbd4d1; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { font-size: 12px; font-weight: 650; color: #536367; padding: 0; margin-bottom: 5px; }
+.switch { display: inline-flex; border-radius: 8px; padding: 3px; background: #edf1ef; }
+label, button { cursor: pointer; font-size: 14px; }
+.switch label { position: relative; }
+.switch input { position: absolute; opacity: 0; }
+.switch span { display: block; padding: 4px 17px; border-radius: 6px; }
+.switch input:checked + span { color: white; background: #215954; }
+.switch input:focus-visible + span { outline: 2px solid #142e33; outline-offset: 2px; }
+.checks { min-height: 35px; }
+.checks label { display: flex; align-items: center; gap: 6px; }
+.checks input { width: 16px; height: 16px; margin: 0; }
+button { margin-left: auto; color: #183d3a; background: white; border: 1px solid #aebfbb; border-radius: 8px; padding: 9px 15px; font: inherit; font-size: 14px; }
+button:hover { background: #f0f5f2; }
+@media (max-width: 620px) {
+  .controls { gap: 14px 18px; padding: 16px; }
+  button { margin-left: 0; }
+}
